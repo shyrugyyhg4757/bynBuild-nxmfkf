@@ -185,7 +185,7 @@ class GameScreenState extends State<GameScreen> with SingleTickerProviderStateMi
 
   // ------------------------------------------------------------ geometry
   double get bs => max(48.0, min(72.0, (H * (hard ? 0.13 : 0.165)).roundToDouble()));
-  double get G => 640 * (hard ? 1.28 : 1.0) * (1 + min(score / 70, 0.65));
+  double get G => 520 * (1 + min(score / 140, 0.35));
   double get floorY => H - 12;
   double get GX => W * (isRight ? 0.76 : 0.24);
   double get GY => H * 0.39;
@@ -232,11 +232,11 @@ class GameScreenState extends State<GameScreen> with SingleTickerProviderStateMi
   // ------------------------------------------------------------ spawning
   int _pick() {
     final r = _rnd.nextDouble();
-    final dc = 0.22 + min(score / 110, 0.18);
+    final dc = 0.14 + min(score / 150, 0.10);
     if (r < 0.08) return 3;
-    if (r < 0.14 && lives < 3) return 4;
+    if (r < 0.17 && lives < 3) return 4;
     if (r < 0.22) return 5;
-    if (r < 0.38 || (ammo <= 2 && r < 0.58)) return 7;
+    if (r < 0.38 || (ammo <= 3 && r < 0.62)) return 7;
     if (r < 0.38 + dc) return 1;
     if (r < 0.68 + dc) return 2;
     return 0;
@@ -634,14 +634,14 @@ class GameScreenState extends State<GameScreen> with SingleTickerProviderStateMi
           _spawn(8);
         }
         spawnT -= dt;
-        final maxBoxes = 3 + min(score ~/ 16, 3);
+        final maxBoxes = 2 + min(score ~/ 20, 3);
         if (spawnT <= 0 && boxes.length < maxBoxes) {
           final r = _rnd.nextDouble();
-          final n = r < 0.25 ? 3 : (r < 0.65 ? 2 : 1);
+          final n = r < 0.10 ? 3 : (r < 0.40 ? 2 : 1);
           for (int i = 0; i < n && boxes.length < maxBoxes; i++) {
             _spawn(_pick());
           }
-          spawnT = max(0.45, 0.85 - min(score / 140, 0.35)) + _rnd.nextDouble() * 0.4;
+          spawnT = max(0.7, 1.1 - min(score / 200, 0.3)) + _rnd.nextDouble() * 0.5;
         }
       }
     }
@@ -680,7 +680,7 @@ class GameScreenState extends State<GameScreen> with SingleTickerProviderStateMi
         bl.x += bl.vx * dt / 3;
         bl.y += bl.vy * dt / 3;
         for (final b in List<_Box>.of(boxes)) {
-          final r = (b.type == 1 ? bs * 0.44 : bs * 0.56) * (b.type == 8 ? 1.18 : 1.0);
+          final r = (b.type == 1 ? bs * 0.44 : bs * 0.64) * (b.type == 8 ? 1.18 : 1.0);
           if ((bl.x - b.x).abs() < r && (bl.y - b.y).abs() < r) {
             gone = true;
             if (bl.rpg) {

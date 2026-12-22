@@ -641,7 +641,6 @@ class _MenuState extends State<Menu> with SingleTickerProviderStateMixin {
           dRow('جواهر الكريستال', '${S.i('crystals')}'),
           dRow('عدد الألعاب', '${S.i('games')}'),
           dRow('أعلى نقاط كلاسيك', '${S.i('bestC')}'),
-          dRow('أعلى نقاط هاردكور', '${S.i('bestH')}'),
           dRow('إجمالي الإصابات', '$h'),
           dRow('إجمالي الطلقات', '$sh'),
           dRow('الدقة', '${sh > 0 ? h * 100 ~/ sh : 0}%'),
@@ -783,9 +782,7 @@ class _MenuState extends State<Menu> with SingleTickerProviderStateMixin {
                           ])),
                   SizedBox(height: compact ? 6 : 12),
                   Row(mainAxisSize: MainAxisSize.min, children: [
-                    card('كلاسيك', false, cw, compact),
-                    const SizedBox(width: 18),
-                    card('هاردكور', true, cw, compact),
+                    card('كلاسيك', false, cw * 1.25, compact),
                   ]),
                 ]),
               ),

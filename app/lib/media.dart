@@ -24,7 +24,7 @@ class Imgs {
 /// Sound effects and music (rendered from the original synth patterns).
 class Sfx {
   static AudioPlayer? _bgm;
-  static final List<AudioPool> _shootV = [];
+  static final List<AudioPlayer> _shootP = [];
   static int _si = 0;
   static AudioPool? _shoot0, _shatS, _shatB, _click, _danger;
   static bool ready = false;
@@ -33,8 +33,10 @@ class Sfx {
 
   static Future<void> init() async {
     try {
-      for (final n in ['105', '1075', '11']) {
-        _shootV.add(await AudioPool.create(source: AssetSource('sfx/shoot_$n.wav'), maxPlayers: 10));
+      for (int i = 0; i < 8; i++) {
+        final sp = AudioPlayer();
+        await sp.setReleaseMode(ReleaseMode.stop);
+        _shootP.add(sp);
       }
       _shatS = await AudioPool.create(source: AssetSource('sfx/shatter_s.wav'), maxPlayers: 3);
       _shatB = await AudioPool.create(source: AssetSource('sfx/shatter_b.wav'), maxPlayers: 2);
@@ -54,10 +56,18 @@ class Sfx {
     } catch (_) {}
   }
 
+  static const _shootN = ['105', '1075', '11'];
   static void shoot() {
-    if (_shootV.isEmpty) return;
-    _si = (_si + 1 + Random().nextInt(2)) % _shootV.length;
-    _play(_shootV[_si], 1.0);
+    if (!S.b('sfx') || _shootP.isEmpty) return;
+    final p = _shootP[_si];
+    _si = (_si + 1) % _shootP.length;
+    final n = _shootN[Random().nextInt(3)];
+    () async {
+      try {
+        await p.stop();
+        await p.play(AssetSource('sfx/shoot_$n.wav'), volume: 1.0);
+      } catch (_) {}
+    }();
   }
   static void shatter(bool big) => _play(big ? _shatB : _shatS, 1.0);
   static void click() => _play(_click, 1.0);
